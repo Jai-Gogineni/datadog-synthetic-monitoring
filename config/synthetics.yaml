@@ -1,0 +1,32 @@
+synthetics:
+  api_tests:
+    - name: API Health Check
+      url: https://api.example.com/health
+      method: GET
+      frequency: 60
+      locations: [aws:us-east-1, aws:eu-west-1, aws:ap-southeast-1]
+      assertions:
+        - type: statusCode
+          operator: is
+          target: 200
+        - type: responseTime
+          operator: lessThan
+          target: 3000
+
+    - name: Auth Service
+      url: https://api.example.com/auth/status
+      method: GET
+      frequency: 120
+      locations: [aws:us-east-1, aws:eu-west-1]
+
+  browser_tests:
+    - name: Login Flow
+      start_url: https://app.example.com/login
+      frequency: 900
+      locations: [aws:us-east-1]
+
+  slo_targets:
+    - name: API Availability
+      target: 99.9
+      window_days: 30
+      test_ids: [api-health-check, auth-endpoint]

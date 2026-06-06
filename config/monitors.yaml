@@ -1,0 +1,19 @@
+monitors:
+  - name: API Health Monitor
+    type: synthetic_alert
+    test_id: api-health-check
+    thresholds:
+      critical: 2  # consecutive failures
+      warning: 1
+    notification_channels:
+      - pagerduty:sre-team
+      - slack:#alerts-critical
+
+  - name: Auth Service Monitor
+    type: synthetic_alert
+    test_id: auth-endpoint
+    thresholds:
+      critical: 3
+      warning: 2
+    notification_channels:
+      - slack:#alerts-auth
